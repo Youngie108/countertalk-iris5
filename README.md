@@ -80,5 +80,9 @@ end-to-end with the stored key through its own `/api/*` routes — see
 known text verbatim). No key value is in any file, chat, or the repo;
 `.env` is gitignored and does not exist yet.
 
-Still to do before submission (Dec 31): record the ≤3-min demo
-video, deploy a public link that stays up through Jan 5, 2027, submit.
+Still to do before submission (Dec 31): deploy the public link (Render —
+repo ready at https://github.com/Youngie108/countertalk-iris5, see
+DEPLOY.md; needs a browser for the Render account + a fresh portal key
+as the `SIGN_SPEAK_API_KEY` secret, because the vault key value cannot be
+read back), verify it live, record the ≤3-min demo video (script in
+`demo-video-script.md`), submit. The link must stay up through Jan 5, 2027.

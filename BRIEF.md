@@ -195,3 +195,48 @@ locally on port 3200, every route tested live:
   before transcription.
 - Credit spent on this app test: two translations, two avatar
   generations, one speech, one transcription — a few dollars at most.
+
+## Deployment — Dec 27, 2026 (Render, free, no card)
+
+**Host picked: Render free web service.** Verified Dec 27, 2026 against
+Render's own 2026 docs/pricing: free, NO credit card required, 512 MB
+RAM / 0.1 CPU, 750 instance hours/month, Docker deploy from GitHub, env
+vars in the dashboard, managed HTTPS. Spins down after 15 min idle
+(~1 min cold start on next request); optional free UptimeRobot ping on
+`/health` every 14 min keeps it warm through Jan 5.
+**Hosts checked and rejected:** Koyeb (new accounts need a card, $29 hold,
+Pro $29/month since Feb 2026 Mistral acquisition); Fly.io (dashboard
+demands a card for the Free plan — parked Dec 26); Railway trial ($5
+credit that runs out); Vercel serverless (10–60s function timeouts cannot
+run the ~30s+ translation/avatar polling, nor the Python/ffmpeg helper);
+Glitch (no Docker, sleeps, code public by default).
+
+**Repo:** https://github.com/Youngie108/countertalk-iris5 (public, no
+secrets — grep-verified; only the `s8k_` prefix is mentioned, never a key
+value). Files: `Dockerfile` (node:20-slim + python3 + ffmpeg + curl),
+`render.yaml` (free plan, healthCheckPath `/health`, `SIGN_SPEAK_API_KEY`
+as `sync: false` secret), `DEPLOY.md` (exact dashboard steps).
+
+**Code changes for deploy:** `server.js` now resolves the helper from
+`SIGN_SPEAK_HELPER` env, else vendored `deploy-helper/sign_speak.py`,
+else the local connector path; added `GET /health` (`{"ok":true}`).
+The vendored helper is dual-mode: `SIGN_SPEAK_API_KEY` env var -> direct
+Bearer auth; otherwise the stored connector credential via the surrogate
+(local dev only). Verified locally Dec 27: `GET /health` ok, homepage
+serves, `GET /api/status` -> `{"configured":true,...}` through the
+vendored helper (one transient 60s timeout on the first call, passed on
+retry). No Docker binary on this VM, so the image itself was NOT built
+locally — first build happens on Render.
+
+**NOT done — live public URL does not exist yet.** Two steps need a
+browser and cannot be done from this VM: (1) create the Render account
+(sign up with GitHub Youngie108) and the Web Service from the repo;
+(2) set `SIGN_SPEAK_API_KEY` in Render. The stored "CounterTalk-phone"
+key CANNOT be reused — its value lives only in Muse's secure vault and
+cannot be read back. A fresh key must be created in the portal and pasted
+into Render in the same session (Sign-Speak shows the full value only
+once). Full steps in `DEPLOY.md`. Once deployed, verify on the public
+URL: `/health`, `/api/status` configured:true, sample-video translation
+(known text, ~0.92 confidence), avatar generation (playable MP4), speech
+(MP3). Then record the demo video (script in `demo-video-script.md`),
+then submit by Dec 31 (Jan 1, 2027 05:59 WAT).
