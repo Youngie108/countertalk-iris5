@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2","multer":"^1.4.5-lts.1"},"description":"CounterTalk — two-way ASL counter built on the Sign-Speak API (IRIS 5 Hackathon)","main":"server.js","name":"countertalk-iris5","private":true,"scripts":{"start":"node server.js"},"version":"0.1.0"}

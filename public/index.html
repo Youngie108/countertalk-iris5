@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CounterTalk — two-way ASL counter</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>CounterTalk</h1>
+  <p class="tagline">Sign to the camera. We translate. Staff replies — in text and sign.</p>
+  <p id="status" class="status">Checking connection…</p>
+</header>
+
+<main>
+  <section class="panel" aria-label="Sign to talk">
+    <h2>1 · Sign here</h2>
+    <video id="camera" autoplay muted playsinline></video>
+    <div class="row">
+      <button id="recordBtn" type="button">● Record signing</button>
+      <label class="upload">
+        Upload a video
+        <input id="uploadInput" type="file" accept="video/*" hidden>
+      </label>
+      <button id="sampleBtn" type="button">Try a sample video</button>
+    </div>
+    <p class="hint">Short clips work best — one or two sentences at a time.</p>
+  </section>
+
+  <section class="panel" aria-label="Translation">
+    <h2>2 · What was signed</h2>
+    <p id="bigText" class="big-text" aria-live="polite">Your translation will appear here, big and clear.</p>
+    <div class="row">
+      <button id="speakBtn" type="button" disabled>🔊 Speak it aloud</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Reply">
+    <h2>3 · Reply</h2>
+    <div class="row">
+      <input id="replyInput" type="text" placeholder="Type a reply…" autocomplete="off">
+      <button id="replyBtn" type="button">Send + sign it</button>
+      <button id="micBtn" type="button">🎤 Speak reply</button>
+    </div>
+    <div id="phrases" class="phrases" aria-label="Quick phrases"></div>
+    <video id="avatar" controls playsinline hidden></video>
+    <p id="replyText" class="big-text small" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-label="Conversation">
+    <h2>Conversation</h2>
+    <ol id="transcript" class="transcript"></ol>
+    <div class="row">
+      <button id="exportBtn" type="button">⬇ Export transcript</button>
+    </div>
+    <p class="hint">Prototype for the IRIS 5 Hackathon. ASL only — not Nigerian Sign Language, and not a certified interpreter. Avatar replies are generated in the background, so the text appears first and the signing follows.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Prototype built on the Sign-Speak API (IRIS 5) for the IRIS 5 Hackathon.
+     ASL only for now — not a certified interpreter.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

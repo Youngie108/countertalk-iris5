@@ -1,0 +1,17 @@
+# Render blueprint for CounterTalk (free web service, no card required).
+# Deploy from the dashboard (New -> Web Service) or via `render blueprint`.
+# SIGN_SPEAK_API_KEY is a secret: Render prompts for its value at deploy
+# time. It is never committed to the repo.
+services:
+  - type: web
+    name: countertalk-iris5
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SIGN_SPEAK_API_KEY
+        sync: false
